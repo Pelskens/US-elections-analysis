@@ -1,0 +1,194 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for US_County_Level_Presidential_Results_12-16_.csv */
+5          data presidential_election;
+6          	infile datalines;
+7          	input FIPS county_name :$20. per_gop_2016 AGE775214 RHI125214 EDU685213
+8          		LFE305213 PVY020213 POP060210 INC110213;
+9          datalines;
+70         ;
+71         run;
+
+NOTE: The data set WORK.PRESIDENTIAL_ELECTION has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         /* Selection, renaming, labeling of variables */
+74         /* 29 observations from Alaska removed */
+75         /* In this state residential votes are counted by buroughs, not by county  */
+76         data election;
+77         	set presidential_election;
+78         	where county_name NE "Alaska";
+79         	LogPop = log(POP060210);
+80         	Income = INC110213/1000;
+81         	keep FIPS
+82         		per_gop_2016
+83         		county_name
+84         		AGE775214
+85         		RHI125214
+86         		EDU685213
+87         		LFE305213
+88         		PVY020213
+89         		POP060210
+90         		LogPop
+91         		Income;
+92         	rename per_gop_2016 = GOP
+93         		county_name = County
+94         		AGE775214 = Plus65
+95         		RHI125214 = White
+96         		EDU685213 = Bachelor
+97         		LFE305213 = Travel
+98         		PVY020213 = Poverty
+99         		POP060210 = PopDensity;
+100        	label per_gop_2016 = GOP votes (percent)
+101        		Income = Median household income  (1000$)
+102        		AGE775214 = Persons 65 years and over (percent)
+103        		RHI125214 = White alone (percent)
+104        		EDU685213 = Bachelors degree or higher (percent)
+105        		LFE305213 = Mean travel time to work (minutes)
+106        		PVY020213 = Persons below poverty level (percent)
+107        		POP060210 = Population per square mile
+108        		LogPop = Log-population per square mile;
+109        run;
+
+NOTE: There were 60 observations read from the data set WORK.PRESIDENTIAL_ELECTION.
+      WHERE county_name not = 'Alaska';
+NOTE: The data set WORK.ELECTION has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+110        /* Define key variables using macro's */
+111        %let independent_vars = Income Plus65 White Bachelor Travel Poverty LogPop;
+112        %let ID = FIPS;
+113        /* Randomly assign observations to TRAINING or VALIDATION sample set */
+114        proc surveyselect data=election rate=.5 seed=12345
+115        	outall out=election_selected noprint;
+116        data election_training (drop=Selected);
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        	set election_selected;
+118        	where Selected=1;
+119        data election_validation (drop=Selected);
+
+NOTE: There were 30 observations read from the data set WORK.ELECTION_SELECTED.
+      WHERE Selected=1;
+NOTE: The data set WORK.ELECTION_TRAINING has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120        	set election_selected;
+121        	where Selected=0;
+122        run;
+
+NOTE: There were 30 observations read from the data set WORK.ELECTION_SELECTED.
+      WHERE Selected=0;
+NOTE: The data set WORK.ELECTION_VALIDATION has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123        data election_validation;
+124        	set election_validation;
+125        	wortelGOP=sqrt(GOP);
+126        	logGOP=log(GOP);
+127        	GOP_inv=1/GOP;
+128        run;
+
+NOTE: There were 30 observations read from the data set WORK.ELECTION_VALIDATION.
+NOTE: The data set WORK.ELECTION_VALIDATION has 30 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129
+130        proc stdize data=election_validation method=mean out=centelectionval;
+131        	var White Bachelor LogPop Poverty Travel;
+132        run;
+NOTE: The data set WORK.CENTELECTIONVAL has 30 observations and 14 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134        data centelectionval2;
+135        	set centelectionval;
+136        	IntWhitePoverty=White*Poverty;
+137        	IntWhiteTravel=White*Travel;
+138        	IntLogPopTravel=LogPop*Travel;
+139        	IntPovertyTravel=Poverty*Travel;
+140        	IntWhiteLogPop=White*LogPop;
+141        	IntLogPopPoverty=LogPop*Poverty;
+142        	IntWhiteBach=White*Bachelor;
+143        	IntBachPoverty=Bachelor*Poverty;
+144        run;
+
+NOTE: There were 30 observations read from the data set WORK.CENTELECTIONVAL.
+NOTE: The data set WORK.CENTELECTIONVAL2 has 30 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+145
+146        proc reg data=centelectionval2;
+147        	model GOP=White Bachelor LogPop Poverty Travel / VIF AIC Cp PRESS r;
+148        	id FIPS;
+149        run;
+150
+151        /* PREDICTIVE CAPABILITY of the model with MSPR */
+152        /* PRess = 16.34 and SSE = 16.18 */
+153        /* This means the model is validated */
+154        /* MSE (0.01) is a good indicator of the predictive capability of the model */
+155
+156        data pred_data;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        	set centelectionval2;
+158        	GOPpred=0.64181+White*(0.00405)+Bachelor*(-0.00833)+LogPop*(-0.02137)+Poverty*(-0.00172)+Travel*(0.00144);
+159        data preddiff;
+
+NOTE: There were 30 observations read from the data set WORK.CENTELECTIONVAL2.
+NOTE: The data set WORK.PRED_DATA has 30 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+160        	set pred_data end=last;
+161        	pred_diff=((GOP-GOPpred)**2)/1566;
+162        proc summary data=preddiff;
+
+NOTE: There were 30 observations read from the data set WORK.PRED_DATA.
+NOTE: The data set WORK.PREDDIFF has 30 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+163        	var pred_diff;
+164        	output out=totals sum=;
+165        run;
+NOTE: The data set WORK.TOTALS has 1 observations and 3 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

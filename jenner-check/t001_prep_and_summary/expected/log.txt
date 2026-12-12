@@ -1,0 +1,120 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for US_County_Level_Presidential_Results_12-16_.csv */
+5          data presidential_election;
+6          	infile datalines;
+7          	input FIPS county_name :$20. per_gop_2016 AGE775214 RHI125214 EDU685213
+8          		LFE305213 PVY020213 POP060210 INC110213;
+9          datalines;
+70         ;
+71         run;
+
+NOTE: The data set WORK.PRESIDENTIAL_ELECTION has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         /* View metadata */
+74         proc print data=presidential_election (obs=50);
+75         run;
+
+NOTE: There were 50 observations read from the data set WORK.PRESIDENTIAL_ELECTION.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         /* Selection, renaming, labeling of variables */
+78         /* 29 observations from Alaska removed */
+79         /* In this state residential votes are counted by buroughs, not by county  */
+80         data election;
+81         	set presidential_election;
+82         	where county_name NE "Alaska";
+83         	LogPop = log(POP060210);
+84         	Income = INC110213/1000;
+85         	keep FIPS
+86         		per_gop_2016
+87         		county_name
+88         		AGE775214
+89         		RHI125214
+90         		EDU685213
+91         		LFE305213
+92         		PVY020213
+93         		POP060210
+94         		LogPop
+95         		Income;
+96         	rename per_gop_2016 = GOP
+97         		county_name = County
+98         		AGE775214 = Plus65
+99         		RHI125214 = White
+100        		EDU685213 = Bachelor
+101        		LFE305213 = Travel
+102        		PVY020213 = Poverty
+103        		POP060210 = PopDensity;
+104        	label per_gop_2016 = GOP votes (percent)
+105        		Income = Median household income  (1000$)
+106        		AGE775214 = Persons 65 years and over (percent)
+107        		RHI125214 = White alone (percent)
+108        		EDU685213 = Bachelors degree or higher (percent)
+109        		LFE305213 = Mean travel time to work (minutes)
+110        		PVY020213 = Persons below poverty level (percent)
+111        		POP060210 = Population per square mile
+112        		LogPop = Log-population per square mile;
+113        run;
+
+NOTE: There were 60 observations read from the data set WORK.PRESIDENTIAL_ELECTION.
+      WHERE county_name not = 'Alaska';
+NOTE: The data set WORK.ELECTION has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+114
+115        proc print data=election (obs=10);
+116        run;
+
+NOTE: There were 10 observations read from the data set WORK.ELECTION.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        /* Define key variables using macro's */
+119        %let independent_vars = Income Plus65 White Bachelor Travel Poverty LogPop;
+120        %let ID = FIPS;
+121
+122        /* Confirm that there are no duplicates or missing data */
+123        proc sort data=election out=election noduprecs dupout=election_dups;
+124        	by FIPS;
+125        proc means data=election nmiss;
+NOTE: There were 60 observations read from the data set WORK.ELECTION.
+NOTE: 0 duplicate observations were deleted.
+NOTE: The data set WORK.ELECTION has 60 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+126        	var &independent_vars GOP;
+127        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128        /* UNIVARIATE Analysis */
+129        proc means data=election (drop=FIPS) mean median std lclm uclm min max maxdec=4;
+130        	var &independent_vars GOP;
+131        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
