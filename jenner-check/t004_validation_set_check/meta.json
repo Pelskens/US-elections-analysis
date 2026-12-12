@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_validation_set_check",
+  "source_file": "USelections2016_Final.sas",
+  "source_blob_sha": "4b98198a8b82bfb5457597c76b36233aee152415",
+  "source_commit": "4b0f6b84f345b3d0870ae1f15fa8a8fcb6971ce3",
+  "notes": "Validation half: transformed responses, PROC STDIZE centering, interaction terms, PRESS/Cp/AIC check and MSPR steps; CSV import replaced by a 60-row inline sample"
+}

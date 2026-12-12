@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prep_and_summary",
+  "source_file": "USelections2016_Final.sas",
+  "source_blob_sha": "4b98198a8b82bfb5457597c76b36233aee152415",
+  "source_commit": "4b0f6b84f345b3d0870ae1f15fa8a8fcb6971ce3",
+  "notes": "Data preparation (selection, renaming, labels, LogPop/Income), PROC SORT NODUPRECS and PROC MEANS; CSV import replaced by a 60-row inline sample with the original column names; PROC CONTENTS steps omitted"
+}

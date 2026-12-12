@@ -1,0 +1,266 @@
+                                                   The Jenner System             15:59 Saturday, December 12, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   4   0.26000     0.06500     67.78    <.0001
+                          Error                  25   0.02397  0.00095895                    
+                          Corrected Total        29   0.28397                                
+
+                               Root MSE             0.03097    R-Square            0.9156
+                               Dependent Mean       0.35093    Adj R-Sq            0.9021
+                               Coeff Var            8.82424
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                        DF    Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  -------------------------------------  --------  ----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                     1     0.24876     0.03272      7.60    <.0001          0
+   Income     Median household income (1000$)               1  0.00001516  0.00039237      0.04    0.9695    1.23060
+   White      White alone (percent)                         1     0.00407  0.00035803     11.37    <.0001    1.22179
+   Bachelor   Bachelors degree or higher (percent)          1    -0.00645  0.00054466    -11.85    <.0001    1.12452
+   Poverty    Persons below poverty level (percent)         1    -0.00146  0.00087024     -1.68    0.1052    1.08043
+
+                                Test Poverty: F Value = 2.8265, Num DF = 1, Den DF = 25   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00271      2.83    0.1052
+
+                                                   The REG Procedure
+                                                     Model: MODEL2                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4   0.25767   0.06442     61.22    <.0001
+                           Error                  25   0.02630   0.00105                    
+                           Corrected Total        29   0.28397                              
+
+                               Root MSE             0.03244    R-Square            0.9074
+                               Dependent Mean       0.35093    Adj R-Sq            0.8925
+                               Coeff Var            9.24321
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                       DF     Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  ------------------------------------  --------  -----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                    1      0.22917     0.03922      5.84    <.0001          0
+   Income     Median household income (1000$)              1  -0.00014272  0.00044537     -0.32    0.7513    1.44502
+   White      White alone (percent)                        1      0.00402  0.00038799     10.37    <.0001    1.30769
+   Bachelor   Bachelors degree or higher (percent)         1     -0.00665  0.00061221    -10.86    <.0001    1.29486
+   Plus65     Persons 65 years and over (percent)          1   0.00095906     0.00160      0.60    0.5533    1.28943
+
+                                 Test Plus65: F Value = 0.3610, Num DF = 1, Den DF = 25   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00038      0.36    0.5533
+
+                                                   The REG Procedure
+                                                     Model: MODEL3                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4   0.25889   0.06472     64.51    <.0001
+                           Error                  25   0.02508   0.00100                    
+                           Corrected Total        29   0.28397                              
+
+                               Root MSE             0.03168    R-Square            0.9117
+                               Dependent Mean       0.35093    Adj R-Sq            0.8975
+                               Coeff Var            9.02611
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                       DF     Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  ------------------------------------  --------  -----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                    1      0.22508     0.03545      6.35    <.0001          0
+   Income     Median household income (1000$)              1  -0.00023356  0.00042903     -0.54    0.5910    1.40625
+   White      White alone (percent)                        1      0.00393  0.00035831     10.98    <.0001    1.16957
+   Bachelor   Bachelors degree or higher (percent)         1     -0.00678  0.00059377    -11.42    <.0001    1.27734
+   Travel     Mean travel time to work (minutes)           1      0.00142     0.00112      1.26    0.2182    1.27029
+
+                                 Test Travel: F Value = 1.5956, Num DF = 1, Den DF = 25   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00160      1.60    0.2182
+
+                                                   The REG Procedure
+                                                     Model: MODEL4                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4   0.25729   0.06432     60.26    <.0001
+                           Error                  25   0.02668   0.00107                    
+                           Corrected Total        29   0.28397                              
+
+                               Root MSE             0.03267    R-Square            0.9060
+                               Dependent Mean       0.35093    Adj R-Sq            0.8910
+                               Coeff Var            9.30971
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                       DF     Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  ------------------------------------  --------  -----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                    1      0.24081     0.05369      4.48    0.0001          0
+   Income     Median household income (1000$)              1  -0.00003710  0.00043790     -0.08    0.9332    1.37710
+   White      White alone (percent)                        1      0.00395  0.00040146      9.83    <.0001    1.38016
+   Bachelor   Bachelors degree or higher (percent)         1     -0.00652  0.00057797    -11.27    <.0001    1.13766
+   LogPop     Log-population per square mile               1   0.00003488     0.00786      0.00    0.9965    1.31243
+
+                                 Test LogPop: F Value = 0.0000, Num DF = 1, Den DF = 25   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00000      0.00    0.9965
+
+                                                   The Jenner System             15:59 Saturday, December 12, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   5   0.26001     0.05200     52.08    <.0001
+                          Error                  24   0.02396  0.00099852                    
+                          Corrected Total        29   0.28397                                
+
+                               Root MSE             0.03160    R-Square            0.9156
+                               Dependent Mean       0.35093    Adj R-Sq            0.8980
+                               Coeff Var            9.00448
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                        DF    Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  -------------------------------------  --------  ----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                     1     0.24495     0.05199      4.71    <.0001          0
+   Income     Median household income (1000$)               1  0.00002893  0.00042543      0.07    0.9464    1.38939
+   White      White alone (percent)                         1     0.00406  0.00039418     10.29    <.0001    1.42232
+   Bachelor   Bachelors degree or higher (percent)          1    -0.00646  0.00056008    -11.53    <.0001    1.14199
+   LogPop     Log-population per square mile                1  0.00072889     0.00761      0.10    0.9245    1.31645
+   Poverty    Persons below poverty level (percent)         1    -0.00147  0.00088937     -1.65    0.1119    1.08374
+
+                                Test Poverty: F Value = 2.7236, Num DF = 1, Den DF = 24   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00272      2.72    0.1119
+
+                                                   The REG Procedure
+                                                     Model: MODEL2                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   5   0.25768   0.05154     47.04    <.0001
+                           Error                  24   0.02629   0.00110                    
+                           Corrected Total        29   0.28397                              
+
+                               Root MSE             0.03310    R-Square            0.9074
+                               Dependent Mean       0.35093    Adj R-Sq            0.8881
+                               Coeff Var            9.43159
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                       DF     Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  ------------------------------------  --------  -----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                    1      0.22429     0.06101      3.68    0.0012          0
+   Income     Median household income (1000$)              1  -0.00012999  0.00047002     -0.28    0.7845    1.54574
+   White      White alone (percent)                        1      0.00401  0.00041968      9.55    <.0001    1.46953
+   Bachelor   Bachelors degree or higher (percent)         1     -0.00666  0.00063527    -10.49    <.0001    1.33912
+   LogPop     Log-population per square mile               1   0.00085725     0.00808      0.11    0.9164    1.35155
+   Plus65     Persons 65 years and over (percent)          1   0.00098890     0.00165      0.60    0.5552    1.32787
+
+                                 Test Plus65: F Value = 0.3580, Num DF = 1, Den DF = 24   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00039      0.36    0.5552
+
+                                                   The REG Procedure
+                                                     Model: MODEL3                                                      
+                                      Dependent Variable: GOP GOP votes (percent)                                       
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   5   0.25889   0.05178     49.56    <.0001
+                           Error                  24   0.02508   0.00104                    
+                           Corrected Total        29   0.28397                              
+
+                               Root MSE             0.03232    R-Square            0.9117
+                               Dependent Mean       0.35093    Adj R-Sq            0.8933
+                               Coeff Var            9.21077
+
+                                                  Parameter Estimates                                               
+
+                                                                Parameter    Standard                       Variance
+   Variable   Label                                       DF     Estimate       Error   t Value  Pr > |t|  Inflation
+   ---------  ------------------------------------  --------  -----------  ----------  --------  --------  ---------
+   Intercept  Intercept                                    1      0.22141     0.05538      4.00    0.0005          0
+   Income     Median household income (1000$)              1  -0.00022177  0.00045809     -0.48    0.6327    1.53957
+   White      White alone (percent)                        1      0.00392  0.00039772      9.86    <.0001    1.38382
+   Bachelor   Bachelors degree or higher (percent)         1     -0.00679  0.00061218    -11.09    <.0001    1.30390
+   LogPop     Log-population per square mile               1   0.00068150     0.00779      0.09    0.9310    1.31833
+   Travel     Mean travel time to work (minutes)           1      0.00142     0.00115      1.24    0.2266    1.27600
+
+                                 Test Travel: F Value = 1.5399, Num DF = 1, Den DF = 24   
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         1      0.00161      1.54    0.2266
+

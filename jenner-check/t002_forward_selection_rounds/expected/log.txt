@@ -1,0 +1,131 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for US_County_Level_Presidential_Results_12-16_.csv */
+5          data presidential_election;
+6          	infile datalines;
+7          	input FIPS county_name :$20. per_gop_2016 AGE775214 RHI125214 EDU685213
+8          		LFE305213 PVY020213 POP060210 INC110213;
+9          datalines;
+70         ;
+71         run;
+
+NOTE: The data set WORK.PRESIDENTIAL_ELECTION has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         /* Selection, renaming, labeling of variables */
+74         /* 29 observations from Alaska removed */
+75         /* In this state residential votes are counted by buroughs, not by county  */
+76         data election;
+77         	set presidential_election;
+78         	where county_name NE "Alaska";
+79         	LogPop = log(POP060210);
+80         	Income = INC110213/1000;
+81         	keep FIPS
+82         		per_gop_2016
+83         		county_name
+84         		AGE775214
+85         		RHI125214
+86         		EDU685213
+87         		LFE305213
+88         		PVY020213
+89         		POP060210
+90         		LogPop
+91         		Income;
+92         	rename per_gop_2016 = GOP
+93         		county_name = County
+94         		AGE775214 = Plus65
+95         		RHI125214 = White
+96         		EDU685213 = Bachelor
+97         		LFE305213 = Travel
+98         		PVY020213 = Poverty
+99         		POP060210 = PopDensity;
+100        	label per_gop_2016 = GOP votes (percent)
+101        		Income = Median household income  (1000$)
+102        		AGE775214 = Persons 65 years and over (percent)
+103        		RHI125214 = White alone (percent)
+104        		EDU685213 = Bachelors degree or higher (percent)
+105        		LFE305213 = Mean travel time to work (minutes)
+106        		PVY020213 = Persons below poverty level (percent)
+107        		POP060210 = Population per square mile
+108        		LogPop = Log-population per square mile;
+109        run;
+
+NOTE: There were 60 observations read from the data set WORK.PRESIDENTIAL_ELECTION.
+      WHERE county_name not = 'Alaska';
+NOTE: The data set WORK.ELECTION has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+110        /* Define key variables using macro's */
+111        %let independent_vars = Income Plus65 White Bachelor Travel Poverty LogPop;
+112        %let ID = FIPS;
+113        /* Randomly assign observations to TRAINING or VALIDATION sample set */
+114        proc surveyselect data=election rate=.5 seed=12345
+115        	outall out=election_selected noprint;
+116        data election_training (drop=Selected);
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        	set election_selected;
+118        	where Selected=1;
+119        data election_validation (drop=Selected);
+
+NOTE: There were 30 observations read from the data set WORK.ELECTION_SELECTED.
+      WHERE Selected=1;
+NOTE: The data set WORK.ELECTION_TRAINING has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120        	set election_selected;
+121        	where Selected=0;
+122        run;
+
+NOTE: There were 30 observations read from the data set WORK.ELECTION_SELECTED.
+      WHERE Selected=0;
+NOTE: The data set WORK.ELECTION_VALIDATION has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123        proc reg data=election_training;
+124        	model GOP=Income White Bachelor Poverty/ VIF;
+125        	Poverty: test Poverty=0;
+126        	model GOP=Income White Bachelor Plus65/ VIF;
+127        	Plus65: test Plus65=0;
+128        	model GOP=Income White Bachelor Travel/ VIF;
+129        	Travel: test Travel=0;
+130        	model GOP=Income White Bachelor LogPop/ VIF;
+131        	LogPop: test LogPop=0;
+132        run;
+133
+134        proc reg data=election_training;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135        	model GOP=Income White Bachelor LogPop Poverty/ VIF;
+136        	Poverty: test Poverty=0;
+137        	model GOP=Income White Bachelor LogPop Plus65/ VIF;
+138        	Plus65: test Plus65=0;
+139        	model GOP=Income White Bachelor LogPop Travel/ VIF;
+140        	Travel: test Travel=0;
+141        run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
